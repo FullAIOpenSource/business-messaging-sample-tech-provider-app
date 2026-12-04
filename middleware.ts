@@ -5,6 +5,7 @@
 
 import { NextResponse, type NextRequest } from 'next/server';
 
+import { getMissingEnvVars } from '@/app/envChecker';
 import { auth0 } from '@/lib/auth0';
 
 export async function middleware(request: NextRequest) {
@@ -12,6 +13,14 @@ export async function middleware(request: NextRequest) {
   if (process.env.BYPASS_AUTH === 'true' && process.env.NODE_ENV === 'development') {
     return NextResponse.next();
   }
+
+  if (getMissingEnvVars().length > 0) {
+    if (request.nextUrl.pathname === '/') {
+      return NextResponse.next();
+    }
+    return NextResponse.json({ error: 'Application setup is incomplete' }, { status: 503 });
+  }
+
   return await auth0.middleware(request);
 }
 

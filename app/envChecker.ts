@@ -8,6 +8,12 @@ export type RequiredEnvVars = {
   [key: string]: string | undefined;
 };
 
+export const auth0Environment: RequiredEnvVars = {
+  AUTH0_DOMAIN: process.env.AUTH0_DOMAIN?.trim() || process.env.SOANCE_AUTH0_DOMAIN?.trim(),
+  AUTH0_CLIENT_ID: process.env.AUTH0_CLIENT_ID?.trim() || process.env.SOANCE_AUTH0_CLIENT_ID?.trim(),
+  AUTH0_CLIENT_SECRET: process.env.AUTH0_CLIENT_SECRET?.trim() || process.env.SOANCE_AUTH0_CLIENT_SECRET?.trim(),
+};
+
 export type MissingEnvVarInfo = {
   name: string;
   description: string;
@@ -41,7 +47,7 @@ export const ENV_VAR_DESCRIPTIONS: { [key: string]: string } = {
 
 export function getMissingEnvVars(): MissingEnvVarInfo[] {
   return Object.entries(ENV_VAR_DESCRIPTIONS)
-    .filter(([key]) => !process.env[key]?.trim())
+    .filter(([key]) => !(auth0Environment[key] ?? process.env[key])?.trim())
     .map(([key]) => ({
       name: key,
       description: ENV_VAR_DESCRIPTIONS[key] || 'No description available',
