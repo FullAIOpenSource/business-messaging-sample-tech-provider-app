@@ -6,20 +6,14 @@
 import ClientDashboard from '@/app/components/ClientDashboard';
 import SidebarLayout from '@/app/components/SidebarLayout';
 import LoggedOut from '@/app/components/LoggedOut';
-import { getMissingEnvVars } from '@/app/envChecker';
 import publicConfig from '@/app/publicConfig';
 import { getAppDetails } from '@/app/api/beUtils';
 import { auth0 } from '@/lib/auth0';
 
-export const dynamic = 'force-dynamic';
-
-const { appId, publicEsVersions, publicEsFeatureTypes, publicEsFeatureOptions } = publicConfig;
+const { appId, publicEsVersions, publicEsDefaultVersion, publicEsFeatureTypes, publicEsFeatureOptions } =
+  publicConfig;
 
 export default async function Home() {
-  if (getMissingEnvVars().length > 0) {
-    return null;
-  }
-
   // Fetch the user session
   const session = await auth0.getSession();
 
@@ -42,6 +36,7 @@ export default async function Home() {
         userId={userId}
         tpConfigs={tpConfigs}
         publicEsVersions={publicEsVersions}
+        publicEsDefaultVersion={publicEsDefaultVersion}
         publicEsFeatureTypes={publicEsFeatureTypes}
         publicEsFeatureOptions={publicEsFeatureOptions}
       />

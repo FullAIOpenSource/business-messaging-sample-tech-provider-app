@@ -5,13 +5,7 @@
 
 import { Auth0Client } from '@auth0/nextjs-auth0/server';
 
-import { auth0Environment } from '@/app/envChecker';
-
-const _auth0 = new Auth0Client({
-  domain: auth0Environment.AUTH0_DOMAIN,
-  clientId: auth0Environment.AUTH0_CLIENT_ID,
-  clientSecret: auth0Environment.AUTH0_CLIENT_SECRET,
-});
+const _auth0 = new Auth0Client();
 
 const bypassAuth = process.env.BYPASS_AUTH === 'true' && process.env.NODE_ENV === 'development';
 
